@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" },
+    { "source": "/services/guard-services", "destination": "/index.html" },
+    { "source": "/services/cctv-installation", "destination": "/index.html" },
+    { "source": "/services/k9-services", "destination": "/index.html" },
+    { "source": "/services/vip-protection", "destination": "/index.html" }
+  ]
+}
