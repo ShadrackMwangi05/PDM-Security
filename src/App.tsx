@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
-import cctvImage from './assets/cctv.webp'
-import guardImage from './assets/guard.webp'
-import k9Image from './assets/k9.webp'
-import vipImage from './assets/vip.webp'
+import cctvImage from './assets/cctv.svg'
+import guardImage from './assets/guard.svg'
+import k9Image from './assets/k9.svg'
+import vipImage from './assets/vip.svg'
 import Globe, { KenyaMap } from './Globe'
 
 const services = [

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import earthTexture from './assets/earth.png'
+import earthTexture from './assets/earth.svg'
 import { countries, kenyaBorder, lakes, markers } from './kenyaGeography'
 
 const edges = [[0,1],[0,3],[1,2],[1,4],[2,5],[3,4],[3,6],[4,5],[4,6],[5,7],[6,7],[7,8]]
