@@ -1,0 +1,10 @@
+{
+  "description": "Explore PDM Security’s guarding, CCTV, K-9, and VIP protection services across Kenya, and request a tailored security quote or consultation.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
