@@ -1,14 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
+import cctvImage from './assets/cctv.webp'
+import guardImage from './assets/guard.webp'
+import k9Image from './assets/k9.webp'
+import vipImage from './assets/vip.webp'
 import Globe, { KenyaMap } from './Globe'
 
 const services = [
-  { id:'guard-services', name:'Guard Services', short:'Guard Services', image:'guard', icon:'shield', alt:'Uniformed security guard outside a modern building', summary:'A professional on-site presence to help protect your people, premises and operations.', headline:'A trusted presence. A safer place.', cta:'Enquire About Guarding', features:[['Manned guarding','A visible, professional security presence adapted to your site and its daily routines.'],['Commercial security','Security for offices, retail spaces and commercial premises.'],['Residential guarding','Dedicated guarding for homes, estates and residential communities.'],['Access control','Manage visitor and contractor access around your property’s needs.'],['Event security','Support for guest entry, site access and venue coordination.'],['Patrol services','Scheduled checks and a visible presence across agreed areas.']] },
-  { id:'cctv-installation', name:'CCTV Camera Installation', short:'CCTV Installation', image:'cctv', icon:'camera', alt:'CCTV camera mounted on a concrete exterior wall', summary:'See what matters with surveillance designed around your site and how you use it.', headline:'See more. Stay informed.', cta:'Request a CCTV Consultation', features:[['CCTV camera installation','Camera placement and installation tailored to your property.'],['IP camera systems','Network-connected options that suit your existing infrastructure.'],['Remote surveillance','View authorised feeds remotely where the system supports it.'],['Security monitoring','Define how footage and alerts fit into your site security processes.'],['Maintenance & upgrades','Plan servicing and evaluate upgrades to your existing system.'],['Security consultation','Review your priorities before deciding on a system.']] },
-  { id:'k9-services', name:'K-9 Security Services', short:'K-9 Services', image:'k9', icon:'paw', alt:'Alert Belgian Malinois working with a uniformed handler', summary:'Trained security dogs and professional handlers for an additional layer of protection.', headline:'A stronger team on the ground.', cta:'Enquire About K-9 Services', features:[['K-9 patrols','Handler-led patrols adapted to the needs of the site.'],['Trained security dogs','Specialist canine support matched to the environment.'],['Detection services','Ask about availability and suitability for your requirements.'],['Handler-supported operations','Each assignment is planned around the dog, handler and site team.'],['Commercial & event security','Discuss how canine support can complement your wider security plan.']] },
-  { id:'vip-protection', name:'VIP Protection', short:'VIP Protection', image:'vip', icon:'person', alt:'Executive protection professionals beside a black vehicle', summary:'Discreet, considered security for executives, individuals and high-profile occasions.', headline:'Confidence without compromise.', cta:'Discuss Executive Protection', features:[['Executive protection','Discreet security support tailored to your schedule and setting.'],['Personal security','Planning that respects personal privacy and daily commitments.'],['Secure transportation','Coordinate security requirements for planned journeys.'],['Event protection','Support aligned with the venue, organiser and guest requirements.'],['Security planning & risk assessment','Review the environment and plan around identified concerns.']] },
+  { id:'guard-services', name:'Guard Services', short:'Guard Services', image:'guard' as const, icon:'shield', alt:'Uniformed security guard outside a modern building', summary:'A professional on-site presence to help protect your people, premises and operations.', headline:'A trusted presence. A safer place.', cta:'Enquire About Guarding', features:[['Manned guarding','A visible, professional security presence adapted to your site and its daily routines.'],['Commercial security','Security for offices, retail spaces and commercial premises.'],['Residential guarding','Dedicated guarding for homes, estates and residential communities.'],['Access control','Manage visitor and contractor access around your property’s needs.'],['Event security','Support for guest entry, site access and venue coordination.'],['Patrol services','Scheduled checks and a visible presence across agreed areas.']] },
+  { id:'cctv-installation', name:'CCTV Camera Installation', short:'CCTV Installation', image:'cctv' as const, icon:'camera', alt:'CCTV camera mounted on a concrete exterior wall', summary:'See what matters with surveillance designed around your site and how you use it.', headline:'See more. Stay informed.', cta:'Request a CCTV Consultation', features:[['CCTV camera installation','Camera placement and installation tailored to your property.'],['IP camera systems','Network-connected options that suit your existing infrastructure.'],['Remote surveillance','View authorised feeds remotely where the system supports it.'],['Security monitoring','Define how footage and alerts fit into your site security processes.'],['Maintenance & upgrades','Plan servicing and evaluate upgrades to your existing system.'],['Security consultation','Review your priorities before deciding on a system.']] },
+  { id:'k9-services', name:'K-9 Security Services', short:'K-9 Services', image:'k9' as const, icon:'paw', alt:'Alert Belgian Malinois working with a uniformed handler', summary:'Trained security dogs and professional handlers for an additional layer of protection.', headline:'A stronger team on the ground.', cta:'Enquire About K-9 Services', features:[['K-9 patrols','Handler-led patrols adapted to the needs of the site.'],['Trained security dogs','Specialist canine support matched to the environment.'],['Detection services','Ask about availability and suitability for your requirements.'],['Handler-supported operations','Each assignment is planned around the dog, handler and site team.'],['Commercial & event security','Discuss how canine support can complement your wider security plan.']] },
+  { id:'vip-protection', name:'VIP Protection', short:'VIP Protection', image:'vip' as const, icon:'person', alt:'Executive protection professionals beside a black vehicle', summary:'Discreet, considered security for executives, individuals and high-profile occasions.', headline:'Confidence without compromise.', cta:'Discuss Executive Protection', features:[['Executive protection','Discreet security support tailored to your schedule and setting.'],['Personal security','Planning that respects personal privacy and daily commitments.'],['Secure transportation','Coordinate security requirements for planned journeys.'],['Event protection','Support aligned with the venue, organiser and guest requirements.'],['Security planning & risk assessment','Review the environment and plan around identified concerns.']] },
 ]
 type Service = typeof services[number]
+const photos = {
+  guard: guardImage,
+  cctv: cctvImage,
+  k9: k9Image,
+  vip: vipImage,
+}
 const values = [
   ['shield','Professional Standards','A disciplined approach to every assignment, from first conversation to daily operations.'],
   ['clock','Reliable Service','Clear communication and dependable support shaped around your needs.'],
@@ -83,10 +93,10 @@ function Header({page}:{page:string}) {
   </header>
 }
 
-function Photo({image,alt,className=''}:{image:string,alt:string,className?:string}) {
+function Photo({image,alt,className=''}:{image:keyof typeof photos,alt:string,className?:string}) {
   const [failed,setFailed]=useState(false)
   return <div className={`relative isolate overflow-hidden bg-[#132c2a] ${className}`}>
-    {failed ? <div role="img" aria-label={alt} className="grid h-full min-h-32 place-items-center p-4 text-center text-[#def9e8]"><span><Icon name="shield" className="mx-auto mb-2 size-9"/>Photo unavailable</span></div> : <img src={`/media/${image}.webp`} alt={alt} onError={()=>setFailed(true)} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"/>}
+    {failed ? <div role="img" aria-label={alt} className="grid h-full min-h-32 place-items-center p-4 text-center text-[#def9e8]"><span><Icon name="shield" className="mx-auto mb-2 size-9"/>Photo unavailable</span></div> : <img src={photos[image]} alt={alt} onError={()=>setFailed(true)} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"/>}
   </div>
 }
 function Card({s,i}:{s:Service,i:number}) {
@@ -128,7 +138,7 @@ function Home() {
   </>
 }
 
-function PageHero({label,title,body,image,alt,action,actionUrl}:{label:string,title:string,body:string,image?:string,alt?:string,action?:string,actionUrl?:string}) {
+function PageHero({label,title,body,image,alt,action,actionUrl}:{label:string,title:string,body:string,image?:keyof typeof photos,alt?:string,action?:string,actionUrl?:string}) {
   return <section className="bg-[#0b1928] text-white"><div className={`${wrap} grid items-center gap-8 py-12 lg:py-17 ${image?'md:grid-cols-[1fr_.95fr] lg:gap-14':''}`}>
     <div><a href="/" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#c1d4dc] hover:text-white">Home <span aria-hidden="true">/</span> {label}</a><Label dark>{label}</Label><h1 className="mt-4 max-w-4xl text-[clamp(2.6rem,5.3vw,4.9rem)] leading-[1.02] font-extrabold tracking-[-.058em]">{title}</h1><p className="mt-5 max-w-xl text-base leading-7 text-[#c3d1d8] sm:text-lg">{body}</p>{action&&actionUrl&&<div className="mt-6"><Button href={actionUrl}>{action}</Button></div>}</div>
     {image&&<div className="relative border border-[#62e8a4]/35 p-2"><Photo image={image} alt={alt||''} className="aspect-[1.42]"/><span aria-hidden="true" className="absolute -bottom-px -right-px h-10 w-10 border-r-2 border-b-2 border-[#69e9a0]"/></div>}
